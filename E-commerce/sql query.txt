@@ -1,0 +1,183 @@
+CREATE TABLE users (
+	id INT PRIMARY KEY,
+	name VARCHAR(255),
+	email VARCHAR(50),
+	phone VARCHAR(15),
+	password VARCHAR(255),
+	last_name VARCHAR(50),
+	age INT,
+	gender VARCHAR(20),
+	image_url VARCHAR(150),
+	last_sign_in TIMESTAMP,
+	created_at TIMESTAMP,
+	updated_at TIMESTAMP
+);
+
+SELECT * FROM users;
+
+CREATE TABLE categories (
+	cat_id INT PRIMARY KEY,
+	cat_name VARCHAR(50),
+	cat_image VARCHAR(255),
+	cat_desc TEXT,
+	created_at TIMESTAMP,
+	updated_at TIMESTAMP)
+
+ SELECT * FROM categories
+
+CREATE TABLE products (
+	prod_id INT PRIMARY KEY,
+	prod_name VARCHAR(50),
+	prod_image VARCHAR(255),
+	prod_desc TEXT,
+	cat_id INT,
+	price INT,
+	total_stock INT,
+	discount INT,
+	currency VARCHAR(5),
+	avl_stock INT,
+	created_at TIMESTAMP,
+	updated_at TIMESTAMP,
+	CONSTRAINT cat_prod_fk FOREIGN KEY(cat_id) 
+	REFERENCES categories(cat_id)	
+)
+
+DROP TABLE catagories
+
+CREATE TABLE ratings(
+	rating_id INT PRIMARY KEY,
+	prod_id INT,
+	rating VARCHAR(5),
+	user_id INT,
+	description TEXT,
+	created_at TIMESTAMP,
+	updated_at TIMESTAMP,
+	CONSTRAINT rating_prod_fk FOREIGN KEY(prod_id)
+	REFERENCES products(prod_id)
+)
+
+ALTER TABLE ratings
+ADD CONSTRAINT rating_user_fk FOREIGN KEY(user_id)
+REFERENCES users(id)
+
+SELECT * FROM orders
+
+
+CREATE TABLE orders (
+	order_id INT PRIMARY KEY,
+	user_id INT,
+	product_id INT,
+	order_amt INT,
+	prod_qty INT,
+	shipment VARCHAR(255),
+	created_at TIMESTAMP,
+	updated_at TIMESTAMP,
+	CONSTRAINT orders_user_fk FOREIGN KEY(user_id)
+	REFERENCES users(id),
+	CONSTRAINT orders_products_fk FOREIGN KEY(product_id)
+	REFERENCES products(prod_id)
+)
+
+CREATE TABLE payments(
+	payment_id INT PRIMARY KEY,
+	user_id INT,
+	order_id INT,
+	payment_st BOOLEAN,
+	created_at TIMESTAMP,
+	updated_at TIMESTAMP,
+	CONSTRAINT payments_users_fk FOREIGN KEY(user_id)
+	REFERENCES users(id),
+	CONSTRAINT payments_orders_fk FOREIGN KEY(order_id)
+	REFERENCES orders(order_id)
+	)
+SELECT * FROM ratings
+
+INSERT INTO users
+  (id, name, email, phone, password, age, last_name, gender, image_url, last_sign_in, created_at, updated_at) 
+VALUES
+  (1, 'ibrahim', 'ibrahim@example.com', '9011111111', 'ibrahim@123', 17, 'khan', 'M', 'https://picsum.photos/600/410',
+   '2025-09-17T09:15:00Z', '2025-09-16T08:30:00Z', '2025-09-16T08:30:00Z'),
+
+  (2, 'sabari', 'sabari@example.com', '9022222222', 'sabari@456', 20, 'raj', 'M', 'https://picsum.photos/600/411',
+   '2025-09-17T10:20:00Z', '2025-09-16T09:45:00Z', '2025-09-16T09:45:00Z'),
+
+  (3, 'irfana', 'irfana@example.com', '9033333333', 'irfana@789', 19, 'begum', 'F', 'https://picsum.photos/600/412',
+   '2025-09-17T11:10:00Z', '2025-09-16T10:00:00Z', '2025-09-16T10:00:00Z'),
+
+  (4, 'abi', 'abi@example.com', '9044444444', 'abi@321', 17, 'nathan', 'M', 'https://picsum.photos/600/413',
+   '2025-09-17T13:40:00Z', '2025-09-16T11:15:00Z', '2025-09-16T11:15:00Z'),
+
+  (5, 'tharhani', 'tharhani@example.com', '9055555555', 'tharhani@654', 18, 'selvi', 'F', 'https://picsum.photos/600/414',
+   '2025-09-17T15:25:00Z', '2025-09-16T12:00:00Z', '2025-09-16T12:00:00Z');
+ 
+INSERT INTO orders
+  (order_id, user_id, product_id, order_amt, prod_qty, shipment, created_at, updated_at)
+VALUES
+  (1, 1, 1, 500, 1, 'Delivered', '2025-09-17T12:00:00Z', '2025-09-17T12:00:00Z'),
+  (2, 2, 2, 160, 2, 'Shipped',   '2025-09-17T12:15:00Z', '2025-09-17T12:15:00Z'),
+  (3, 3, 3, 20,  1, 'Processing','2025-09-17T12:30:00Z', '2025-09-17T12:30:00Z'),
+  (4, 4, 4, 240, 2, 'Delivered', '2025-09-17T12:45:00Z', '2025-09-17T12:45:00Z'),
+  (5, 5, 5, 150, 1, 'Shipped',   '2025-09-17T13:00:00Z', '2025-09-17T13:00:00Z');
+
+
+
+INSERT INTO categories
+  (cat_id, cat_name, cat_image, cat_desc, created_at, updated_at)
+VALUES
+  (1, 'Electronics', 'https://picsum.photos/300/200?electronics', 'Devices, gadgets, and tech products.', '2025-09-16T08:00:00Z', '2025-09-16T08:00:00Z'),
+
+  (2, 'Clothing', 'https://picsum.photos/300/200?clothing', 'Men, women, and kids apparel with latest fashion.', '2025-09-16T08:10:00Z', '2025-09-16T08:10:00Z'),
+
+  (3, 'Books', 'https://picsum.photos/300/200?books', 'Fiction, non-fiction, educational, and more.', '2025-09-16T08:20:00Z', '2025-09-16T08:20:00Z'),
+
+  (4, 'Sports', 'https://picsum.photos/300/200?sports', 'Sports equipment, gear, and accessories.', '2025-09-16T08:30:00Z', '2025-09-16T08:30:00Z'),
+
+  (5, 'Home & Kitchen', 'https://picsum.photos/300/200?home', 'Appliances, tools, and home essentials.', '2025-09-16T08:40:00Z', '2025-09-16T08:40:00Z');
+
+INSERT INTO products
+  (prod_id, prod_name, prod_image, prod_desc, cat_id, price, total_stock, discount, currency, avl_stock, created_at, updated_at)
+VALUES 
+  (1, 'Smartphone X', 'https://picsum.photos/200/300?electronics1', 'High-performance smartphone with advanced features.', 1, 500, 100, 10, 'USD', 90,
+   '2025-09-16T09:00:00Z', '2025-09-16T09:00:00Z'),
+
+   (2, 'Running Shoes', 'https://picsum.photos/200/300?clothing1', 'Comfortable and durable running shoes for all terrains.', 2, 80, 200, 15, 'USD', 170,
+   '2025-09-16T09:15:00Z', '2025-09-16T09:15:00Z'),
+
+   (3, 'Fiction Novel', 'https://picsum.photos/200/300?books1', 'Bestselling novel with an engaging and thrilling story.', 3, 20, 50, 5, 'USD', 45,
+   '2025-09-16T09:30:00Z', '2025-09-16T09:30:00Z'),
+
+   (4, 'Cricket Bat', 'https://picsum.photos/200/300?sports1', 'Professional-grade cricket bat used in international matches.', 4, 120, 75, 12, 'USD', 66,
+   '2025-09-16T09:45:00Z', '2025-09-16T09:45:00Z'),
+
+  (5, 'Blender Pro', 'https://picsum.photos/200/300?home1', 'High-speed blender ideal for smoothies and cooking prep.', 5, 150, 60, 20, 'USD', 48,
+   '2025-09-16T10:00:00Z', '2025-09-16T10:00:00Z');
+
+
+INSERT INTO ratings
+  (rating_id, prod_id, rating, user_id, description, created_at, updated_at)
+VALUES
+  (1, 1, '5', 1, 'Absolutely love this smartphone, works perfectly!', '2025-09-17T13:30:00Z', '2025-09-17T13:30:00Z'),
+  (2, 2, '4', 2, 'Running shoes are comfortable and stylish.', '2025-09-17T13:45:00Z', '2025-09-17T13:45:00Z'),
+  (3, 3, '5', 3, 'The novel was thrilling and engaging, highly recommend!', '2025-09-17T14:00:00Z', '2025-09-17T14:00:00Z'),
+  (4, 4, '4', 4, 'Good cricket bat, excellent quality.', '2025-09-17T14:15:00Z', '2025-09-17T14:15:00Z'),
+  (5, 5, '5', 5, 'Blender works perfectly for smoothies, very happy!', '2025-09-17T14:30:00Z', '2025-09-17T14:30:00Z');
+
+
+ALTER TABLE payments
+ADD COLUMN payment_mode VARCHAR(50);
+
+INSERT INTO payments
+  (payment_id, user_id, order_id, payment_st, payment_mode, created_at, updated_at)
+VALUES
+  (1, 1, 1, TRUE,  'Credit Card', '2025-09-17T13:35:00Z', '2025-09-17T13:35:00Z'),
+  (2, 2, 2, TRUE,  'UPI',         '2025-09-17T13:50:00Z', '2025-09-17T13:50:00Z'),
+  (3, 3, 3, FALSE, 'Net Banking', '2025-09-17T14:05:00Z', '2025-09-17T14:05:00Z'),
+  (4, 4, 4, TRUE,  'Debit Card',  '2025-09-17T14:20:00Z', '2025-09-17T14:20:00Z'),
+  (5, 5, 5, TRUE,  'Cash on Delivery', '2025-09-17T14:35:00Z', '2025-09-17T14:35:00Z');
+
+select * from ratings
+
+select * from order_id, cat_id, product_id,rating_id,id ,payment_id
+from users, categories, products, orders, payments, ratings
+full outer join
+ 

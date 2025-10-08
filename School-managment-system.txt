@@ -1,0 +1,120 @@
+-- create database school_mng_sys;
+
+
+CREATE TABLE Classes ( 
+    class_id SERIAL PRIMARY KEY, 
+    class_name VARCHAR(50) NOT NULL, 
+    section CHAR(1) NOT NULL 
+); 
+ 
+CREATE TABLE Teachers ( 
+    teacher_id SERIAL PRIMARY KEY, 
+    teacher_name VARCHAR(100) NOT NULL, 
+    subject VARCHAR(50), 
+    hire_date DATE 
+); 
+ 
+CREATE TABLE Students ( 
+    student_id SERIAL PRIMARY KEY, 
+    student_name VARCHAR(100) NOT NULL, 
+    gender VARCHAR(10), 
+    dob DATE, 
+    class_id INT REFERENCES Classes(class_id) 
+); 
+ 
+CREATE TABLE Marks ( 
+    mark_id SERIAL PRIMARY KEY, 
+    student_id INT REFERENCES Students(student_id), 
+    subject VARCHAR(50), 
+    marks INT CHECK(marks BETWEEN 0 AND 100) 
+); 
+ 
+-- ======================================== 
+-- Insert Data 
+-- ======================================== 
+ 
+-- Classes 
+INSERT INTO Classes (class_name, section) VALUES 
+('Grade 8', 'A'), 
+('Grade 9', 'B'), 
+('Grade 10', 'A'); 
+ 
+-- Teachers 
+INSERT INTO Teachers (teacher_name, subject, hire_date) VALUES 
+('Suresh Kumar', 'Mathematics', '2018-06-10'), 
+('Anita Sharma', 'Science', '2019-08-15'), 
+('Ravi Kumar', 'English', '2020-05-22'); 
+ 
+-- Students 
+INSERT INTO Students (student_name, gender, dob, class_id) VALUES 
+('Arjun Sharma', 'Male', '2010-05-10', 1), 
+('Divya Nair', 'Female', '2009-03-18', 2), 
+('Karthik Raj', 'Male', '2008-07-25', 3), 
+('Meera Iyer', 'Female', '2009-12-05', 1), 
+('Rohit Kumar', 'Male', '2010-01-15', 2); 
+ 
+-- Marks 
+INSERT INTO Marks (student_id, subject, marks) VALUES 
+(1, 'Mathematics', 85), 
+(1, 'Science', 78), 
+(2, 'English', 90), 
+(2, 'Mathematics', 88), 
+(3, 'Science', 92), 
+(4, 'English', 80), 
+(5, 'Science', 75);
+
+select *from Marks
+
+select *from Students
+
+select *from Teachers 
+
+select *from Classes
+
+-- Q1 --
+select class_name , section from Classes
+-- Q2--
+select teacher_name,subject from Teachers
+-- Q3--
+select * from Students 
+where gender = 'Male'
+-- Q4--
+select subject,marks from Marks 
+where student_id = 1
+-- Q5--
+select * from Students
+where dob > '2009-12-31'
+-- Q6-- 
+select count(student_id) from Students
+-- Q7-- 
+select avg(marks) from Marks
+where subject ='Science'
+-- Q8--
+select * 
+from Students s
+left join Marks m
+on s.student_id=m.student_id
+where marks > 80
+-- Q9--
+select student_name,class_name 
+from Students s
+left join Classes c
+on s.class_id=c.class_id
+-- Q10-- 
+select subject,max(marks) 
+from Marks
+group by subject
+-- Q11--
+select class_name, count(*)  
+from students s
+left join Classes c
+on s.class_id=c.class_id
+group by c.class_name
+-- Q12--
+select *
+from Students s
+left join Marks m
+on s.student_id=m.student_id
+where marks < 80
+
+create database Cinema_ticket_booking_sys

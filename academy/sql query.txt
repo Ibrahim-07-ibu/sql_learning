@@ -1,0 +1,85 @@
+-- create table students(
+-- 	st_id serial primary key,
+-- 	st_name varchar(50),
+-- 	email varchar(50),
+-- 	sqd_no int
+-- )
+
+-- select * from students
+
+-- select * from squad
+
+-- create table squad (
+-- 	sqd_id serial primary key ,
+-- 	sqd_name varchar(20),
+-- 	sqd_qty int
+-- )
+
+-- alter table students
+-- rename email to st_email
+
+-- alter table students
+-- add constraint students_sqd_fk foreign key (sqd_no)
+-- references squad (sqd_id)
+
+
+-- insert into students (
+-- st_name,st_email,sqd_no
+-- )
+-- values
+-- ('Alice','alice.kumar@fssa.freshworks.com',3),
+-- ('Anu Bramika','anu.benjamin@fssa.freshworks.com',1 ),
+-- ('Ashwin','aswin.durai@fssa.freshworks.com',4),
+-- ('Azhagan','azhagan.natrajan@fssa.freshworks.com',1),
+-- ('balaji','balaji.esakkimuthu@fssa.freshworks.com',5),
+-- ('deepika','deepika.iyyappan@fssa.freshworks.com',4),
+-- ( 'Dhanush Kumar', 'dhanush@fssa.freshworks.com', 2),
+-- ( 'Hariharan', 'hariharan.ravi@fssa.freshworks.com', 2),
+-- ( 'Irfana Nasrin', 'irfana.sathik@fssa.freshworks.com', 5),
+-- ( 'Kamalesh', 'kamalesh.elumalai@fssa.freshworks.com', 1),
+-- ( 'Mahesh', 'mahesh.mariappan@fssa.freshworks.com', 2),
+-- ( 'Mohamed Idrish', 'mohamed.abuthair@fssa.freshworks.com', 3),
+-- ( 'Mohammed Ibrahim', 'mohammed@fssa.freshworks.com', 2),
+-- ( 'Nandhini', 'nandhini.babu@fssa.freshworks.com', 5),
+-- ( 'Narayanan', 'narayanan.raghavan@fssa.freshworks.com', 4),
+-- ( 'Rajan', 'rajan.viyakulam@fssa.freshworks.com', 3),
+-- ( 'Rehana', 'rehana.s@fssa.freshworks.com', 2),
+-- ( 'Sabari', 'sabari.kumar@fssa.freshworks.com', 4),
+-- ( 'Saradhadevi', 'samurugaiya@fssa.freshworks.com', 1),
+-- ( 'Saravana Perumal', 'saravana.selvam@fssa.freshworks.com', 5),
+-- ( 'Savitha', 'savitha.eswaran@fssa.freshworks.com', 4),
+-- ( 'Shajan', 'shajan.bahavan@fssa.freshworks.com', 3),
+-- ('Siddhi Hanisah', 'siddhi.hanisah@fssa.freshworks.com', 1),
+-- ( 'Sriram', 'sriram.esakkimuthu@fssa.freshworks.com', 4),
+-- ( 'Thrisha', 'thrisha.srinivasan@fssa.freshworks.com', 3),
+-- ( 'Venkadesh', 'venkadesh.sakthivel@fssa.freshworks.com', 1),
+-- ( 'Yashika', 'yashika.hameed@fssa.freshworks.com', 3);
+ 
+-- alter table students
+-- drop column st_email
+
+-- ALTER TABLE students
+-- ADD column st_email varchar(50)
+
+
+-- INSERT INTO squad (sqd_id, sqd_name, sqd_qty)
+-- VALUES
+-- (1, 'Apex', 6),
+-- (2, 'Iconic five', 5),
+-- (3, 'Mavericks', 6),
+-- (4, 'Unitix Phantom', 6),
+-- (5, 'U2C', 5);
+
+-- select * from students
+-- left join squad
+-- on students.sqd_no = squad.sqd_id
+
+-- select x.st_name, x.sqd_no, x,sqd_id from students x
+-- left join squad y
+-- on x.sqd_no = y.sqd_id
+
+
+-- select x.st_name, x.sqd_no, x,sqd_id from students x
+-- left join squad y
+-- on x.sqd_no = y.sqd_id
+-- where y.sqd_id = 2;

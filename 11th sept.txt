@@ -1,0 +1,74 @@
+-- creating database--
+CREATE DATABASE academy;
+
+-- --creating table--
+ CREATE TABLE students(
+ 	id INT PRIMARY KEY,
+ 	Name VARCHAR(50),
+ 	Email VARCHAR(255),
+ 	Phone VARCHAR(15),
+ 	Section VARCHAR(5)
+ )
+ INSERT INTO students(id,Name,email_id, Phone,Section) 
+ VALUES (1,'Mohammed Ibrahim', 'ibbu@fssa.com', 9080109060,'B')
+(1,'Mohammed Ibrahim', 'mohammed.asmathulla@fssa.freshworks.com', 9080109060,'B') 
+(2,'Mohammed Idhrish', 'mohammed.Idhrish@fssa.freshworks.com', 9080109060,'B')
+(3, 'Narayanan Geddi Raghavan', 'Narayanan.Raghavan@fssa.freshworks.com','0987654321','B'),
+(4, 'Irfana Nasrin', 'Irfan.sadik@fssa.freshworks.com','1234509876','B')
+(5, 'Azhagan', 'azhagan.natrajan@fssa.freshworks.com','7010728864', 'b'),
+(6, 'Dhanush Kumar',  'dhanush.mahalingam@fssa.freshworks.com','9080915996', 'b'),
+(7, 'Venkadesh',  'venkadesh.sakthivel@fssa.freshworks.com','6382183590', 'b'),
+(8, 'Mahesh', 'Mahesh.mariappan@fssa.freshworks.com', '6379095634', 'b'),
+(9, 'Kamalesh', 'kamalesh.elumalai@fssa.freshworks.com', '9677085823', 'b')
+(10, 'Alice Mary Suresh Kumar ', '9443544119', 'alice.kumar@fssa.freshworks.com', 'b'),
+(11, 'Anuja Ganesh Bagavathiammal', '9597103668', 'anuja.bagavathiammal@fssa.freshworks.com', 'b'),
+(12, 'Sabari Krishnan Ratheesh Kumar', '8075466940', ' sabari.kumar@fssa.freshworks.com', 'b'),
+(13, 'Saravana Perumal Selvam', '8248593303', 'saravana.selvam@fssa.freshworks.com', 'b'),
+(14,'Shajan Shiva Mailajana Bahavan', '9788934044', 'shajan.bahavan@fssa.freshworks.com', 'b'),
+(15,'Hariharan Ravi', '9873251909', 'hariharan.ravi@fssa.freshworks.com', 'b'),
+(16,'Rajan Viyakustudentslam', '8807170622', 'rajan.viyakulam@fssa.freshworks.com', 'b'),
+(17,'Aswin Rajasekar Kasi Durai', '7418995677', 'aswinrajasekar.durai@fssa.freshworks.com', 'b'),
+(18,'Narayanan Geddi Raghavan', '9176872904', 'narayanan.raghavan@fssa.freshworks,com', 'b')
+(19,'Abirami Ramasamy','9363923963','abirami.ramasamy@fssa.freshworks.com','A'),
+(20,'Tharhani Seetharaman','9342822323','tharhani.seetharaaman@fssa.freshworks.com','C') ;
+
+-- updating the table--
+UPDATE students 
+SET section='B'
+WHERE id=20
+
+--UPDATE students 
+SET email_id='tharhani.@fssa.com'
+WHERE id=20;
+  
+--SELECT * FROM students
+
+--altering tables--
+ALTER TABLE students 
+DROP column email ;
+
+ALTER TABLE  students
+ADD COLUMN email_id VARCHAR (20) UNIQUE ;
+
+DELETE FROM students
+WHERE id =1 ;
+
+
+
+ALTER TABLE students 
+ADD column marks VARCHAR(50) DEFAULT'pass'
+
+SELECT * FROM students
+
+INSERT INTO students(id,Name,email_id, Phone,Section) 
+VALUES (1,'Mohammed Ibrahim', 'ibbu@fssa.com', 9080109060,'B')
+
+
+
+ALTER TABLE students
+ADD COLUMN sqd_no INT NOT NULL;
+
+ SELECT * FROM students
+
+
+

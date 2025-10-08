@@ -1,0 +1,77 @@
+create table users (
+	UserID serial primary key ,
+	UserName varchar(50),
+	Email varchar(50))
+
+select * from users
+
+create table Projects (
+	ProjectID serial primary key ,
+	ProjectName varchar(50),
+	UserID serial
+)
+ 
+
+create table Tasks (
+	task_id serial primary key ,
+	task_name  varchar(50),
+	Project_id serial,
+	status varchar(30),
+	due_date date,
+	tags serial,
+	constraint task_Project_fk foreign key (Project_id)
+	references Projects (Projectid)
+)
+create table Tags(
+	tag_id serial primary key ,
+	tag_name varchar(50)
+)
+
+alter table tasks 
+	add constraint task_tags_fk foreign key (tags)
+	references Tags (tag_id)
+
+alter table Projects
+	add constraint project_user_fk foreign key (UserID)
+	references users (UserID)
+
+drop table Projects
+
+
+INSERT INTO Users (UserName, Email)
+VALUES
+    ('Alice', 'alice@email.com'),
+    ('Bob', 'bob@email.com'),
+    ('Charlie', 'charlie@email.com');
+
+INSERT INTO Projects (ProjectName, UserID)
+VALUES
+    ('Work Projects', 1),
+    ('Personal Goals', 1),
+    ('Shopping List', 2),
+    ('Travel Plans', 3);
+
+
+	INSERT INTO Tasks (task_name, project_id, status, due_date, tags)
+VALUES
+    ('Finish report', 1, 'In Progress', '2025-09-25', 1),
+    ('Prepare slides', 1, 'Pending', '2025-09-28', 1),
+    ('Morning workout', 2, 'Done', '2025-09-21', 2),
+    ('Buy groceries', 3, 'Pending', '2025-09-23', 2),
+    ('Book hotel', 4, 'In Progress', '2025-09-30', 5),
+    ('Renew passport', 4, 'Pending', '2025-10-05', 5);
+
+INSERT INTO Tags (tag_name)
+VALUES
+    ('Work'),
+    ('Personal'),
+    ('Health'),
+    ('Urgent'),
+    ('Travel');
+
+
+select * from projects
+select * from tags
+select * from tasks
+select * from users
+ 

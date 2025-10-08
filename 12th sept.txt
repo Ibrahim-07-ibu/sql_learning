@@ -1,0 +1,18 @@
+SELECT * FROM students;
+
+ALTER TABLE students  
+ADD COLUMN card_status BOOLEAN DEFAULT false;
+
+UPDATE students
+SET card_status=true
+WHERE id=2
+
+5
+WHERE card_status = false;
+
+ALTER TABLE students
+ADD COLUMN  sqd_no INT;
+
+UPDATE students
+SET sqd_no=2
+WHERE sqd_no BETWEEN 2 and 18

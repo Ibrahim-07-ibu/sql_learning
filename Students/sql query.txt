@@ -1,0 +1,37 @@
+CREATE TABLE students (
+	s_id SERIAL PRIMARY KEY ,
+	s_name VARCHAR(50)
+)
+
+CREATE TABLE enrollments(
+	entrol_id SERIAL PRIMARY KEY,
+	s_id INT,
+	courses VARCHAR(50)
+)
+
+INSERT INTO students (s_name) VALUES
+('Alice'), ('Bob'), ('Charlie'), ('David');
+INSERT INTO enrollments (s_id, courses) VALUES
+(1, 'Math'),
+(1, 'Science'),
+(2, 'English'),
+(4, 'History');
+
+
+ select * from enrollments
+
+ alter table enrollments
+ rename entrol_id to enroll_id
+
+select  s_name,courses
+from students s
+left join enrollments e
+on s.s_id = e.s_id
+
+
+SELECT s_name, courses
+from students s
+left join enrollments e
+on s.s_id = e.s_id
+WHERE courses ws  NULL;
+ 

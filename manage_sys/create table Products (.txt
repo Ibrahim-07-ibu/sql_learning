@@ -1,0 +1,79 @@
+ create table Products (
+	product_id serial primary key,
+	product_name varchar(50),
+	category varchar(50)
+ )
+
+ create table sales (
+	sale_id serial primary key ,
+	product_id int ,
+	sale_date date ,
+	quantity int,
+	price int
+ )
+alter table sales
+add constraint sale_products_fk foreign key (product_id)
+references Products(product_id)
+ INSERT INTO Products (product_name, category) 
+ VALUES
+	('Laptop', 'Electronics'),
+	('Smartphone', 'Electronics'),	
+	('Headphones', 'Electronics'),
+	('Office Chair', 'Furniture'),
+	('Desk', 'Furniture'),
+	('Water Bottle', 'Kitchen'),
+	('Mixer Grinder', 'Kitchen');
+
+
+ INSERT INTO Sales (product_id, sale_date, quantity, price)
+ VALUES
+(1, '2025-09-01', 5, 55000),
+(1, '2025-09-05', 3, 56000),
+(1, '2025-09-10', 2, 54000),
+(2, '2025-09-02', 10, 30000),
+(2, '2025-09-07', 7, 32000),
+(2, '2025-09-12', 6, 31000),
+(3, '2025-09-03', 15, 2000),
+(3, '2025-09-08', 20, 2200),
+(4, '2025-09-04', 4, 7000),
+(4, '2025-09-09', 6, 6800),
+(5, '2025-09-06', 2, 12000),
+(5, '2025-09-11', 3, 12500),
+(6, '2025-09-05', 25, 500),
+(6, '2025-09-10', 30, 550),
+(7, '2025-09-07', 5, 4500),
+(7, '2025-09-12', 7, 4600);
+
+select * from Products
+select * from sales
+
+select count(*) as sales_count
+from sales
+
+select sale_id,quantity,price, (quantity*price) as amount 
+from sales
+
+select max (quantity*price) as max_amount 
+from sales
+
+select min (quantity*price) as min_amount 
+from sales
+
+select avg (quantity*price) as avg_amount 
+from sales
+
+
+SELECT s.sale_id, s.product_id, s.quantity, s.price, p.product_name, s.sale_date
+FROM Sales s
+LEFT JOIN Products p
+    ON s.product_id = p.product_id;
+
+select s.sale_id,s.product_id,s.quantity,p.category,s.price
+FROM Sales s
+LEFT JOIN Products p
+    ON s.product_id = p.product_id;
+
+select category, count(product_id) as product_count 
+from products
+group by category
+

@@ -1,0 +1,153 @@
+-- -- Factories table
+-- CREATE TABLE factories (
+--     factory_id SERIAL PRIMARY KEY,
+--     name VARCHAR(50) NOT NULL,
+--     location VARCHAR(50) NOT NULL
+-- );
+
+-- -- Cars table
+-- CREATE TABLE cars (
+--     car_id SERIAL PRIMARY KEY,
+--     model VARCHAR(50),
+--     price DECIMAL(10,2),
+--     factory_id INT REFERENCES factories(factory_id)
+-- );
+
+-- -- Employees table
+-- CREATE TABLE employees (
+--     emp_id SERIAL PRIMARY KEY,
+--     name VARCHAR(50),
+--     role VARCHAR(50),
+--     factory_id INT REFERENCES factories(factory_id)
+-- );
+
+-- -- Sales table
+-- CREATE TABLE sales (
+--     sale_id SERIAL PRIMARY KEY,
+--     car_id INT REFERENCES cars(car_id),
+--     quantity INT,
+--     sale_date DATE
+-- );
+
+-- -- Factories
+-- INSERT INTO factories (name, location) VALUES
+-- ('Factory A', 'Chennai'),
+-- ('Factory B', 'Bangalore'),
+-- ('Factory C', 'Hyderabad');
+
+-- -- Cars
+-- INSERT INTO cars (model, price, factory_id) VALUES
+-- ('Sedan X', 800000, 1),
+-- ('SUV Y', 1200000, 1),
+-- ('Hatchback Z', 500000, 2),
+-- ('Electric E1', 1500000, 2),
+-- ('Truck T9', 2000000, 3);
+
+-- -- Employees
+-- INSERT INTO employees (name, role, factory_id) VALUES
+-- ('Alice', 'Engineer', 1),
+-- ('Bob', 'Manager', 1),
+-- ('Charlie', 'Technician', 2),
+-- ('David', 'Engineer', 2),
+-- ('Eva', 'Supervisor', 3);
+
+-- -- Sales
+-- INSERT INTO sales (car_id, quantity, sale_date) VALUES
+-- (1, 10, '2025-09-01'),
+-- (2, 5, '2025-09-02'),
+-- (3, 20, '2025-09-03'),
+-- (4, 8, '2025-09-04'),
+-- (5, 2, '2025-09-05');
+
+select * from  sales 
+
+select * from employees
+
+select * from cars
+
+select * from factories
+
+
+-- level 1
+-- Q1 
+select location,name from factories 
+-- Q2
+select  c.model
+from cars c 
+left join factories f
+on c.factory_id = f.factory_id
+where f.name = 'Factory A'
+-- Q3
+select count (*) from employees
+-- Q4
+select * from cars
+where price> 1000000
+-- Q5
+select * from sales 
+where sale_date ='2025-09-03'
+-- level 2 
+-- Q1
+select count(*) as qty,f.name  from cars c 
+left join factories f 
+on c.factory_id=f.factory_id
+group by f.name
+-- Q2
+SELECT 
+    c.model,
+    (s.quantity * price)  as amount 
+FROM sales s
+JOIN cars c 
+    ON s.car_id = c.car_id
+-- Q3
+select e.name from employees e
+join factories f
+on f.factory_id = e.factory_id
+where f.location = 'Bangalore' 
+-- Q4
+select avg(price),f.name  from factories f
+left join  cars c
+on f.factory_id=c.factory_id
+group by f.name
+-- Q5
+select * from cars
+where price = (select max (price) from cars)
+-- level 3
+-- Q1
+select * 
+from factories f
+left join cars c
+on f.factory_id=c.factory_id
+where c.factory_id is null 
+--Q2
+select max(s.quantity) from cars c
+left join sales s
+on c.car_id=s.car_id
+group by c.car_id, c.model
+-- Q3
+select sum(price * quantity),c.model as tot_rev from cars c
+left join sales s 
+on c.car_id=s.car_id
+group by c.model
+-- Q4
+SELECT f.factory_id, f.name, AVG(c.price) AS avg_price
+FROM factories f
+JOIN cars c ON f.factory_id = c.factory_id
+GROUP BY f.factory_id, f.name
+HAVING AVG(c.price) > 1000000; 
+-- Q5
+SELECT e.emp_id, e.name, e.role, e.factory_id
+FROM employees e
+WHERE e.factory_id = (
+    SELECT factory_id 
+    FROM employees e  
+    WHERE name = 'Bob')
+-- Q6
+SELECT c.car_id, c.model, c.price
+FROM cars c
+LEFT JOIN sales s ON c.car_id = s.car_id
+WHERE s.sale_id IS NULL;
+-- Q7
+SELECT c.car_id, c.model, SUM(s.quantity) AS total_sold
+FROM cars c
+JOIN sales s ON c.car_id = s.car_id
+GROUP BY c.car_id, c.model 
