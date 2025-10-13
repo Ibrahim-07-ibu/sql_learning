@@ -1,0 +1,87 @@
+-- Factories table
+CREATE TABLE factories (
+    factory_id SERIAL PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    location VARCHAR(50) NOT NULL
+);
+
+-- Cars table
+CREATE TABLE cars (
+    car_id SERIAL PRIMARY KEY,
+    model VARCHAR(50),
+    price DECIMAL(10,2),
+    factory_id INT REFERENCES factories(factory_id)
+);
+
+-- Employees table
+CREATE TABLE employees (
+    emp_id SERIAL PRIMARY KEY,
+    name VARCHAR(50),
+    role VARCHAR(50),
+    factory_id INT REFERENCES factories(factory_id)
+);
+
+-- Sales table
+CREATE TABLE sales (
+    sale_id SERIAL PRIMARY KEY,
+    car_id INT REFERENCES cars(car_id),
+    quantity INT,
+    sale_date DATE
+);
+
+-- Factories
+INSERT INTO factories (name, location) VALUES
+('Factory A', 'Chennai'),
+('Factory B', 'Bangalore'),
+('Factory C', 'Hyderabad');
+
+-- Cars
+INSERT INTO cars (model, price, factory_id) VALUES
+('Sedan X', 800000, 1),
+('SUV Y', 1200000, 1),
+('Hatchback Z', 500000, 2),
+('Electric E1', 1500000, 2),
+('Truck T9', 2000000, 3);
+
+-- Employees
+INSERT INTO employees (name, role, factory_id) VALUES
+('Alice', 'Engineer', 1),
+('Bob', 'Manager', 1),
+('Charlie', 'Technician', 2),
+('David', 'Engineer', 2),
+('Eva', 'Supervisor', 3);
+
+-- Sales
+INSERT INTO sales (car_id, quantity, sale_date) VALUES
+(1, 10, '2025-09-01'),
+(2, 5, '2025-09-02'),
+(3, 20, '2025-09-03'),
+(4, 8, '2025-09-04'),
+(5, 2, '2025-09-05');
+
+
+
+Level -1:
+List all factories and their locations.
+Show all car models produced in Factory A
+Get the total number of employees.
+Retrieve all cars priced above 10,00,000.
+Show all sales made on '2025-09-03'.
+
+Level 2:
+Count how many cars each factory produces.
+Find the total sales amount for each car model.
+Get employees working in Bangalore factories.
+Find the average car price of each factory.
+Show the highest-priced car model.
+
+Level 3:
+Find factories that have not sold any cars.
+Find the most sold car (by quantity).
+Find the total revenue (price × quantity) for each car.
+Find factories where the average car price is above 10,00,000
+Show employees who work in the same factory as “Bob”.
+Find the car models that have never been sold.
+Find the car model with the lowest total sales quantity.
+
+

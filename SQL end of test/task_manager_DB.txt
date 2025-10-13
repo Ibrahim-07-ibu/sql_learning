@@ -1,0 +1,149 @@
+create database task_managaer_BD;
+
+ -- 1. Create the 'users' table 
+CREATE TABLE users ( 
+    user_id SERIAL PRIMARY KEY, 
+    first_name VARCHAR(100) NOT NULL, 
+    last_name VARCHAR(100) NOT NULL, 
+    email VARCHAR(255) NOT NULL UNIQUE 
+); 
+ -- 2. Create the 'projects' table 
+CREATE TABLE projects ( 
+    project_id SERIAL PRIMARY KEY, 
+    project_name VARCHAR(255) NOT NULL, 
+    owner_user_id INTEGER, 
+    CONSTRAINT fk_project_owner 
+        FOREIGN KEY(owner_user_id) 
+        REFERENCES users(user_id) 
+); 
+ -- 3. Create the 'tasks' table 
+CREATE TABLE tasks ( 
+    task_id SERIAL PRIMARY KEY, 
+    task_title VARCHAR(255) NOT NULL, 
+    status VARCHAR(50) NOT NULL, -- 'To Do', 'In Progress', 'Done' 
+    priority VARCHAR(50), -- 'Low', 'Medium', 'High' 
+    due_date DATE, 
+    project_id INTEGER, 
+    assigned_user_id INTEGER, 
+    CONSTRAINT fk_task_project 
+        FOREIGN KEY(project_id) 
+        REFERENCES projects(project_id), 
+    CONSTRAINT fk_task_user 
+        FOREIGN KEY(assigned_user_id) 
+        REFERENCES users(user_id) 
+); 
+ -- 4. Create the 'comments' table 
+CREATE TABLE comments ( 
+    comment_id SERIAL PRIMARY KEY, 
+    comment_text TEXT, 
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, 
+    task_id INTEGER, 
+    user_id INTEGER, 
+    CONSTRAINT fk_comment_task 
+        FOREIGN KEY(task_id) 
+        REFERENCES tasks(task_id), 
+    CONSTRAINT fk_comment_user 
+        FOREIGN KEY(user_id) 
+        REFERENCES users(user_id) 
+); 
+ -- Insert Sample Data 
+ 
+INSERT INTO users (first_name, last_name, email) VALUES 
+('Alice', 'Wonder', 'alice.w@example.com'), 
+('Ben', 'Carter', 'ben.c@example.com'), 
+('Clara', 'Dane', 'clara.d@example.com'), 
+('David', 'Evans', 'david.e@example.com'), 
+('Frank', 'Green', 'frank.g@example.com'); 
+ 
+ 
+INSERT INTO projects (project_name, owner_user_id) VALUES 
+('Website Redesign', 1), 
+('Q4 Marketing Plan', 2), 
+('Mobile App Launch', 1), 
+('API Development', 4); 
+ 
+INSERT INTO tasks (task_title, status, priority, due_date, project_id, assigned_user_id) 
+VALUES 
+('Design new homepage mockup', 'Done', 'High', '2025-09-15', 1, 1), 
+('Develop user login page', 'In Progress', 'High', '2025-10-20', 1, 2), 
+('Draft social media calendar', 'To Do', 'Medium', '2025-10-25', 2, 2), 
+('Finalize ad copy', 'To Do', 'Low', '2025-11-01', 2, 3), 
+('Deploy app to beta testers', 'In Progress', 'High', '2025-10-12', 3, 1), 
+('Fix login bug on Android', 'In Progress', 'Medium', '2025-10-15', 3, 2), 
+('Analyze competitor social media', 'Done', 'Medium', '2025-10-01', 2, 3),     
+('Create database schema for API', 'In Progress', 'High', '2025-10-22', 4, 4),  
+('Set up authentication endpoints', 'To Do', 'High', '2025-10-28', 4, 5),          
+('Write content for About Us page', 'To Do', 'Low', '2025-11-05', 1, 1),         
+('Test mobile responsiveness', 'In Progress', 'Medium', '2025-10-08', 1, 5);  
+ 
+INSERT INTO comments (comment_text, task_id, user_id) VALUES 
+('Mockup approved by the client.', 1, 1), 
+('Having an issue with the CSS, need help.', 2, 2), 
+('Please check the latest designs before starting.', 2, 1), 
+('Competitor analysis report is attached to the project board.', 7, 3), 
+('Initial schema draft is ready for review.', 8, 4),                       
+('Found a major layout issue on tablets. Need to investigate.', 11, 5);   
+
+select * from comments
+select * from tasks
+select * from projects
+select * from users
+
+
+-- Q1--
+INSERT INTO tasks (task_title, status, priority, due_date, project_id, assigned_user_id) 
+VALUES 
+( 'Write project documentation', 'To Do', 'Low', '2025-11-10', 1, 2) 
+
+select * from tasks
+-- Q2--
+select task_title 
+from tasks
+where priority ='High'
+
+-- Q3--
+update tasks set status='Done' 
+where task_id= 5
+---------------------------------
+select * from tasks
+where task_id= 5
+
+-- Q4--
+select t.task_title,p.project_name from tasks t
+join projects p
+on t.project_id=p.project_id
+where project_name = 'Q4 Marketing Plan' 
+
+-- Q5--
+select u.first_name,u.last_name from users u
+join projects p
+on u.user_id=p.owner_user_id 
+join tasks t
+on t.project_id=p.project_id
+where t.task_title ='Fix login bug on Android'
+--------------------------------------------------------
+-- Crt query 
+select u.first_name,u.last_name from users u
+join tasks t
+on t.assigned_user_id = u.user_id
+where t.task_title ='Fix login bug on Android'
+
+-- Q6--
+select count(*) as tot_tasks from tasks t
+join projects p
+on t.project_id=p.project_id
+group by p.project_name
+--------------------------------------------------
+-- crt query 
+
+SELECT COUNT(*) AS total_tasks
+FROM tasks;
+
+-- Q7--
+select count(*) from tasks
+where status ='To Do'
+
+-- Q8--
+select assigned_user_id ,count(*) from tasks 
+group by assigned_user_id
+order by assigned_user_id asc

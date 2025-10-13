@@ -1,0 +1,21 @@
+Level -1:
+Retrieve all usernames and their cities.
+Get the titles of all posts made by user Alice.
+Find the total number of users.
+Show all comments made on post 2.
+List distinct cities where users live.
+
+
+Level -2:
+Retrieve posts along with the username of the author.
+Count how many posts each user has made.
+Find the total number of comments made by each user.
+Get all users who have posted at least one comment.
+Retrieve comments along with the post title they belong to.
+
+Level-3:
+Find users who have never created a post
+Find the post(s) with the earliest created date.
+Get users who commented on their own post.
+Find the city with the highest number of registered users.
+Find the average length of post titles (number of characters).

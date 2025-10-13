@@ -1,0 +1,151 @@
+create database customer_order_mng
+
+
+-- Customers table 
+CREATE TABLE Customers ( 
+    cust_id SERIAL PRIMARY KEY, 
+    name VARCHAR(100) NOT NULL, 
+    city VARCHAR(50), 
+    join_date DATE NOT NULL 
+); 
+ 
+-- Products table 
+CREATE TABLE Products ( 
+    product_id SERIAL PRIMARY KEY, 
+    name VARCHAR(100) NOT NULL, 
+    category VARCHAR(50), 
+    price DECIMAL(10,2) CHECK (price > 0) 
+); 
+ 
+-- Orders table 
+CREATE TABLE Orders ( 
+    order_id SERIAL PRIMARY KEY, 
+    cust_id INT REFERENCES Customers(cust_id) ON DELETE CASCADE, 
+    order_date DATE NOT NULL, 
+    total_amount DECIMAL(10,2) DEFAULT 0 
+); 
+ 
+-- OrderDetails table 
+CREATE TABLE OrderDetails ( 
+    order_detail_id SERIAL PRIMARY KEY, 
+    order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE, 
+    product_id INT REFERENCES Products(product_id), 
+    quantity INT CHECK (quantity > 0) 
+); 
+ 
+-- Customers 
+INSERT INTO Customers (name, city, join_date) VALUES 
+('Anita Sharma', 'Chennai', '2023-03-10'), 
+('Ravi Kumar', 'Bangalore', '2022-11-05'), 
+('Sneha Patel', 'Delhi', '2023-06-15'), 
+('Arjun Reddy', 'Hyderabad', '2023-01-20'), 
+('Meera Iyer', 'Mumbai', '2023-04-12'); 
+ 
+-- Products 
+INSERT INTO Products (name, category, price) VALUES 
+('iPhone 14', 'Electronics', 79999.00), 
+('Samsung Galaxy S22', 'Electronics', 72999.00), 
+('Nike Running Shoes', 'Fashion', 4999.00), 
+('Levi’s Jeans', 'Fashion', 2999.00), 
+('Woodland Shoes', 'Fashion', 5499.00), 
+('Prestige Cooker', 'Home Appliances', 2499.00), 
+('Philips Mixer', 'Home Appliances', 3499.00), 
+('Sony Headphones', 'Electronics', 2999.00), 
+('Apple Watch', 'Electronics', 29999.00), 
+('H&M T-Shirt', 'Fashion', 999.00); 
+ 
+-- Orders 
+INSERT INTO Orders (cust_id, order_date, total_amount) VALUES 
+(1, '2025-09-20', 0), 
+(2, '2025-09-22', 0), 
+(3, '2025-09-23', 0), 
+(4, '2025-09-25', 0), 
+(5, '2025-09-26', 0); 
+ 
+-- OrderDetails 
+INSERT INTO OrderDetails (order_id, product_id, quantity) VALUES 
+(1, 1, 1), 
+(1, 10, 2), 
+(2, 3, 1), 
+(2, 4, 2), 
+(3, 6, 1), 
+(3, 7, 1), 
+(4, 9, 1), 
+(4, 8, 1), 
+(5, 2, 1), 
+(5, 5, 2); 
+
+select * from Customers
+select * from OrderDetails
+select * from Orders
+select * from Products
+-- Q1--
+select *  
+from Customers c
+left join Orders o
+on c.cust_id=o.cust_id
+-- Q2--
+select p.category,sum(o.quantity*p.price)
+from Products p
+left join OrderDetails o
+on p.product_id=o.product_id
+group by p.category
+-- Q3--
+select * from products p
+left join OrderDetails o
+on p.product_id=o.product_id
+where p.product_id is null
+-- Q4--
+select c.name,sum(p.price*o.quantity) as spent from Customers c
+join Orders s 
+on c.cust_id=s.cust_id
+join OrderDetails o
+on s.order_id=o.order_id
+join Products p
+on o.product_id=p.product_id
+group by c.name
+order by spent desc
+-- Q5--
+select p.name,max(o.quantity) as top from Products p
+left join OrderDetails o
+on p.product_id=o.product_id
+group by p.name
+order by top desc
+limit  3
+-- Q6--
+select * from OrderDetails d
+join Orders o
+on d.order_id = o.order_id
+join Customers c
+on o.cust_id = c.cust_id
+where c.name = 'Anita Sharma';
+
+-- Q7--
+
+select distinct c.name, c.city
+from Customers c
+join Orders o 
+on c.cust_id = o.cust_id
+join OrderDetails d 
+on d.order_id = o.order_id
+join Products p 
+on d.product_id = p.product_id
+where c.city = 'Chennai' and p.category = 'Electronics';
+
+-- Q8--
+select o.order_id, c.name, sum(d.quantity * p.price) as most_expen
+from Orders o
+join Customers c 
+on o.cust_id = c.cust_id
+join OrderDetails d 
+on o.order_id = d.order_id
+join Products p 
+on d.product_id = p.product_id
+group by o.order_id, c.name
+order by most_expen desc
+limit 1;
+
+-- Q9--
+update Products
+set price = price * 1.10
+where category = 'Electronics';
